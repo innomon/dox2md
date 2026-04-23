@@ -12,7 +12,7 @@
 ## Phase 2: Custom CLI
 - [x] Build the manual command dispatcher in `main.go`.
 - [x] Implement `flag.FlagSet` for per-command argument parsing.
-- [ ] Create `ingest` logic using `filepath.WalkDir` with a worker pool.
+- [x] Create `ingest` logic using `filepath.WalkDir` with a worker pool.
 
 ## Phase 3: MCP & ADK
 - [ ] Implement the MCP server using `github.com/modelcontextprotocol/go-sdk`.
