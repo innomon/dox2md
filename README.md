@@ -1,6 +1,6 @@
 # dox2md
 
-High-performance, pure Go (cgo-free) port of Microsoft’s MarkItDown toolkit.
+Pure Go (cgo-free) port of Microsoft’s MarkItDown toolkit.
 
 ## Overview
 dox2md provides a unified interface to convert various file formats (PDF, DOCX, XLSX, PPTX) into clean Markdown optimized for LLM context ingestion.

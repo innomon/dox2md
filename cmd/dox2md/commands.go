@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"os"
@@ -8,6 +9,7 @@ import (
 	"sync"
 
 	"dox2md/pkg/converter"
+	"dox2md/pkg/mcp"
 )
 
 var reg *converter.Registry
@@ -39,6 +41,30 @@ func init() {
 		Description: "Starts the MCP server.",
 		Execute:     executeMCP,
 	})
+
+	registerCommand(Command{
+		Name:        "doctor",
+		Description: "Verifies registered converters and environment.",
+		Execute:     executeDoctor,
+	})
+}
+
+func executeDoctor(args []string) error {
+	fmt.Println("dox2md Doctor - Environment Verification")
+	fmt.Println("----------------------------------------")
+	fmt.Printf("CGO_ENABLED: %s\n", os.Getenv("CGO_ENABLED"))
+
+	extensions := []string{".xlsx", ".docx", ".pdf", ".pptx", ".html"}
+	for _, ext := range extensions {
+		_, err := reg.Get("test" + ext)
+		status := "OK"
+		if err != nil {
+			status = "MISSING: " + err.Error()
+		}
+		fmt.Printf("Converter for %-6s: %s\n", ext, status)
+	}
+
+	return nil
 }
 
 func executeConvert(args []string) error {
@@ -157,6 +183,7 @@ func executeIngest(args []string) error {
 }
 
 func executeMCP(args []string) error {
-	fmt.Println("MCP server not yet implemented.")
-	return nil
+	fmt.Println("Starting MCP server on stdio...")
+	server := mcp.NewServer(reg)
+	return server.Run(context.Background())
 }

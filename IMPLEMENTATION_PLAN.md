@@ -15,9 +15,9 @@
 - [x] Create `ingest` logic using `filepath.WalkDir` with a worker pool.
 
 ## Phase 3: MCP & ADK
-- [ ] Implement the MCP server using `github.com/modelcontextprotocol/go-sdk`.
-- [ ] Implement the ADK tool registration.
-- [ ] Add a `doctor` command for dependency verification.
+- [x] Implement the MCP server using `github.com/modelcontextprotocol/go-sdk`.
+- [x] Implement the ADK tool registration.
+- [x] Add a `doctor` command for dependency verification.
 
 ## Phase 4: Optimization
 - [ ] Refine Markdown table formatting.
