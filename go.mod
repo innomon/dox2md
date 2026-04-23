@@ -4,7 +4,6 @@ go 1.25.6
 
 require (
 	github.com/PuerkitoBio/goquery v1.12.0
-	github.com/gomutex/godocx v0.1.5
 	github.com/modelcontextprotocol/go-sdk v1.5.0
 	github.com/xuri/excelize/v2 v2.10.1
 	google.golang.org/adk v1.1.0

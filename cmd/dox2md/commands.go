@@ -24,6 +24,8 @@ func init() {
 	reg.Register(".html", converter.NewHTMLConverter())
 	reg.Register(".htm", converter.NewHTMLConverter())
 	reg.Register(".txt", converter.NewTextConverter())
+	reg.Register(".adoc", converter.NewAsciiDocConverter())
+	reg.Register(".asciidoc", converter.NewAsciiDocConverter())
 
 	registerCommand(Command{
 		Name:        "convert",
