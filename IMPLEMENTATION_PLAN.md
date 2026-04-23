@@ -4,8 +4,10 @@
 - [x] Initialize Go module and set `CGO_ENABLED=0`.
 - [x] Create `Converter` interface with `Convert(io.Reader) (string, error)`.
 - [x] Implement `ExcelConverter` using `excelize`.
-- [ ] Implement `WordConverter` using `godocx`.
-- [ ] Implement `PDFConverter` using `pdfcpu`.
+- [x] Implement `WordConverter` using `godocx`.
+- [x] Implement `PDFConverter` using `pdfcpu`.
+- [x] Implement `PowerPointConverter` using `Go-pptx`.
+- [x] Implement `HTMLConverter` using `goquery`.
 
 ## Phase 2: Custom CLI
 - [x] Build the manual command dispatcher in `main.go`.
