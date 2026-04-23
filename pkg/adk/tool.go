@@ -24,24 +24,23 @@ func NewConvertTool(reg *converter.Registry) (tool.Tool, error) {
 	return functiontool.New(functiontool.Config{
 		Name:        "dox2md_convert",
 		Description: "Converts documents (PDF, DOCX, XLSX, PPTX, HTML) to clean Markdown for LLMs.",
-		Function: func(ctx tool.Context, args ConvertArgs) (ConvertResult, error) {
-			conv, err := reg.Get(args.Path)
-			if err != nil {
-				return ConvertResult{}, err
-			}
+	}, func(ctx tool.Context, args ConvertArgs) (ConvertResult, error) {
+		conv, err := reg.Get(args.Path)
+		if err != nil {
+			return ConvertResult{}, err
+		}
 
-			f, err := os.Open(args.Path)
-			if err != nil {
-				return ConvertResult{}, fmt.Errorf("failed to open file: %w", err)
-			}
-			defer f.Close()
+		f, err := os.Open(args.Path)
+		if err != nil {
+			return ConvertResult{}, fmt.Errorf("failed to open file: %w", err)
+		}
+		defer f.Close()
 
-			markdown, err := conv.Convert(f)
-			if err != nil {
-				return ConvertResult{}, fmt.Errorf("conversion failed: %w", err)
-			}
+		markdown, err := conv.Convert(f)
+		if err != nil {
+			return ConvertResult{}, fmt.Errorf("conversion failed: %w", err)
+		}
 
-			return ConvertResult{Markdown: markdown}, nil
-		},
+		return ConvertResult{Markdown: markdown}, nil
 	})
 }
