@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
 	"sync"
 
 	"dox2md/pkg/converter"
@@ -50,6 +51,31 @@ func init() {
 		Description: "Verifies registered converters and environment.",
 		Execute:     executeDoctor,
 	})
+
+	registerCommand(Command{
+		Name:        "help",
+		Description: "Prints this help message.",
+		Execute:     executeHelp,
+	})
+}
+
+func executeHelp(args []string) error {
+	fmt.Fprintf(os.Stderr, "Usage: dox2md <command> [arguments]\n\n")
+	fmt.Fprintf(os.Stderr, "Commands:\n")
+	
+	// Sort command names for consistent output
+	var names []string
+	for name := range Commands {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+
+	for _, name := range names {
+		cmd := Commands[name]
+		fmt.Fprintf(os.Stderr, "  %-10s %s\n", cmd.Name, cmd.Description)
+	}
+	fmt.Fprintf(os.Stderr, "\nUse \"dox2md <command> -h\" for more information about a command.\n")
+	return nil
 }
 
 func executeDoctor(args []string) error {
