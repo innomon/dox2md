@@ -20,6 +20,6 @@
 - [x] Add a `doctor` command for dependency verification.
 
 ## Phase 4: Optimization
-- [ ] Refine Markdown table formatting.
-- [ ] Add "Text Only" fallback.
-- [ ] Configure cross-compilation builds.
+- [x] Refine Markdown table formatting.
+- [x] Add "Text Only" fallback.
+- [x] Configure cross-compilation builds.

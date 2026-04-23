@@ -23,6 +23,7 @@ func init() {
 	reg.Register(".pptx", converter.NewPowerPointConverter())
 	reg.Register(".html", converter.NewHTMLConverter())
 	reg.Register(".htm", converter.NewHTMLConverter())
+	reg.Register(".txt", converter.NewTextConverter())
 
 	registerCommand(Command{
 		Name:        "convert",
@@ -78,7 +79,8 @@ func executeConvert(args []string) error {
 	path := fs.Arg(0)
 	conv, err := reg.Get(path)
 	if err != nil {
-		return err
+		// Fallback to text converter
+		conv = converter.NewTextConverter()
 	}
 
 	f, err := os.Open(path)
@@ -128,7 +130,7 @@ func executeIngest(args []string) error {
 				func() {
 					conv, err := reg.Get(t.path)
 					if err != nil {
-						return // Skip unsupported files
+						conv = converter.NewTextConverter()
 					}
 
 					f, err := os.Open(t.path)

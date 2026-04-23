@@ -57,15 +57,74 @@ func formatAsMarkdownTable(rows [][]string) string {
 		return ""
 	}
 
-	var buf strings.Builder
+	// Clean up rows: remove trailing empty rows
+	lastNonEmptyRow := -1
+	for i := len(rows) - 1; i >= 0; i-- {
+		rowEmpty := true
+		for _, cell := range rows[i] {
+			if strings.TrimSpace(cell) != "" {
+				rowEmpty = false
+				break
+			}
+		}
+		if !rowEmpty {
+			lastNonEmptyRow = i
+			break
+		}
+	}
 
-	// Determine max number of columns
+	if lastNonEmptyRow == -1 {
+		return ""
+	}
+	rows = rows[:lastNonEmptyRow+1]
+
+	// Determine max number of columns and column widths
 	maxCols := 0
 	for _, row := range rows {
 		if len(row) > maxCols {
 			maxCols = len(row)
 		}
 	}
+
+	// Clean up columns: remove trailing empty columns
+	lastNonEmptyCol := -1
+	for colIdx := maxCols - 1; colIdx >= 0; colIdx-- {
+		colEmpty := true
+		for _, row := range rows {
+			if colIdx < len(row) && strings.TrimSpace(row[colIdx]) != "" {
+				colEmpty = false
+				break
+			}
+		}
+		if !colEmpty {
+			lastNonEmptyCol = colIdx
+			break
+		}
+	}
+	if lastNonEmptyCol == -1 {
+		return ""
+	}
+	maxCols = lastNonEmptyCol + 1
+
+	colWidths := make([]int, maxCols)
+	for _, row := range rows {
+		for colIdx := 0; colIdx < maxCols; colIdx++ {
+			if colIdx < len(row) {
+				l := len(strings.TrimSpace(row[colIdx]))
+				if l > colWidths[colIdx] {
+					colWidths[colIdx] = l
+				}
+			}
+		}
+	}
+	// Ensure minimum width for header separator
+	for i := range colWidths {
+		if colWidths[i] < 3 {
+			colWidths[i] = 3
+		}
+	}
+
+	var buf strings.Builder
 
 	// Helper to escape pipe characters in Markdown table cells
 	escapeCell := func(s string) string {
@@ -83,6 +142,11 @@ func formatAsMarkdownTable(rows [][]string) string {
 				val = escapeCell(row[colIdx])
 			}
 			buf.WriteString(val)
+			// Padding
+			padding := colWidths[colIdx] - len(val)
+			if padding > 0 {
+				buf.WriteString(strings.Repeat(" ", padding))
+			}
 			buf.WriteString(" | ")
 		}
 		buf.WriteString("\n")
@@ -91,7 +155,8 @@ func formatAsMarkdownTable(rows [][]string) string {
 		if i == 0 {
 			buf.WriteString("| ")
 			for colIdx := 0; colIdx < maxCols; colIdx++ {
-				buf.WriteString("--- | ")
+				buf.WriteString(strings.Repeat("-", colWidths[colIdx]))
+				buf.WriteString(" | ")
 			}
 			buf.WriteString("\n")
 		}
