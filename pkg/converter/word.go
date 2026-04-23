@@ -5,8 +5,10 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 
 	"github.com/gomutex/godocx"
+	"github.com/gomutex/godocx/docx"
 )
 
 // WordConverter implements the Converter interface for DOCX files.
@@ -19,8 +21,6 @@ func NewWordConverter() *WordConverter {
 
 // Convert converts a DOCX file to Markdown.
 func (c *WordConverter) Convert(r io.Reader) (string, error) {
-	// godocx often requires a file path or a seekable reader.
-	// We'll write to a temp file to be safe and compatible with most DOCX libraries.
 	tempFile, err := os.CreateTemp("", "dox2md-word-*.docx")
 	if err != nil {
 		return "", fmt.Errorf("failed to create temp file: %w", err)
@@ -32,16 +32,39 @@ func (c *WordConverter) Convert(r io.Reader) (string, error) {
 		return "", fmt.Errorf("failed to copy to temp file: %w", err)
 	}
 
-	doc, err := godocx.Open(tempFile.Name())
+	doc, err := godocx.OpenDocument(tempFile.Name())
 	if err != nil {
 		return "", fmt.Errorf("failed to open docx: %w", err)
 	}
 
 	var buf bytes.Buffer
-	for _, p := range doc.Paragraphs() {
-		buf.WriteString(p.Text())
-		buf.WriteString("\n\n")
+	if doc.Document != nil && doc.Document.Body != nil {
+		for _, child := range doc.Document.Body.Children {
+			if child.Para != nil {
+				text := extractParaText(child.Para)
+				if text != "" {
+					buf.WriteString(text)
+					buf.WriteString("\n\n")
+				}
+			}
+		}
 	}
 
 	return buf.String(), nil
+}
+
+func extractParaText(p *docx.Paragraph) string {
+	var sb strings.Builder
+	// Accessing underlying ct (Complex Type)
+	ct := p.GetCT()
+	for _, child := range ct.Children {
+		if child.Run != nil {
+			for _, runChild := range child.Run.Children {
+				if runChild.Text != nil {
+					sb.WriteString(runChild.Text.Text)
+				}
+			}
+		}
+	}
+	return sb.String()
 }

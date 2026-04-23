@@ -5,8 +5,8 @@
 - [x] Create `Converter` interface with `Convert(io.Reader) (string, error)`.
 - [x] Implement `ExcelConverter` using `excelize`.
 - [x] Implement `WordConverter` using `godocx`.
-- [x] Implement `PDFConverter` using `pdfcpu`.
-- [x] Implement `PowerPointConverter` using `Go-pptx`.
+- [x] Implement `PDFConverter` using `ledongthuc/pdf`.
+- [x] Implement `PowerPointConverter` using `archive/zip`.
 - [x] Implement `HTMLConverter` using `goquery`.
 
 ## Phase 2: Custom CLI

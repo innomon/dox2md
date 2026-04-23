@@ -3,7 +3,6 @@ module dox2md
 go 1.25.6
 
 require (
-	github.com/Muprprpr/Go-pptx v0.0.0-20260402130143-a0d884f7e4a4
 	github.com/PuerkitoBio/goquery v1.12.0
 	github.com/gomutex/godocx v0.1.5
 	github.com/pdfcpu/pdfcpu v0.12.0
@@ -16,6 +15,7 @@ require (
 	github.com/hhrutter/lzw v1.0.0 // indirect
 	github.com/hhrutter/pkcs7 v0.2.2 // indirect
 	github.com/hhrutter/tiff v1.0.3 // indirect
+	github.com/ledongthuc/pdf v0.0.0-20250511090121-5959a4027728 
 	github.com/mattn/go-runewidth v0.0.23 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/richardlehane/mscfb v1.0.6 // indirect
